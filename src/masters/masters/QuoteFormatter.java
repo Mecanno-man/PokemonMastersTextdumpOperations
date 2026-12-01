@@ -249,11 +249,13 @@ public class QuoteFormatter {
             }
             writer.write("|" + time + "}}\r\n\r\n");
         } else {
-            writer.write("{{Zitat|");
-            writer.write(map.entrySet().stream().filter(x -> x.getKey().startsWith(codenumber))
-                    .sorted(Map.Entry.comparingByKey()).map(Map.Entry::getValue).collect(Collectors.joining(" ")));
-
-            writer.write("|" + time + "}}\r\n\r\n");
+            String quote = map.entrySet().stream().filter(x -> x.getKey().startsWith(codenumber))
+                    .sorted(Map.Entry.comparingByKey()).map(Map.Entry::getValue).collect(Collectors.joining(" "));
+            if (!quote.isEmpty()) {
+                writer.write("{{Zitat|");
+                writer.write(quote);
+                writer.write("|" + time + "}}\r\n\r\n");
+            }
         }
     }
 }
